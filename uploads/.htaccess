@@ -1,0 +1,21 @@
+Options -Indexes
+
+# Blokir akses HTTP langsung ke seluruh file di folder uploads.
+# Akses bukti foto resmi dilayani melalui view_foto.php yang terproteksi sesi login.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
+
+<FilesMatch "\.(php|phtml|php3|php4|php5|phar|cgi|pl|py|sh|exe)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
